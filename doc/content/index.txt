@@ -29,7 +29,7 @@ starting with the "quickstart tour":quick_start.html.
 Liquidsoap is an open-source sofware
 from the "Savonet":http://liquidsoap.info project.
 
-h3. Features
+h4. Features
 
 Here are a few things you can easily achieve using Liquidsoap:
 
@@ -53,7 +53,7 @@ Here are a few things you can easily achieve using Liquidsoap:
 
 If you need something else, it's highly possible that you can have it -- at least by programming new sources/operators. Send us a mail, we'll be happy to discuss these questions.
 
-h3. Non-Features
+h4. Non-Features
 
 Liquidsoap is a flexible tool for processing audio and video streams, that's all. We have used it for several internet radio projects, and we know that this flexibility is useful. However, an internet radio usually requires more than just an audio stream, and the other components cannot easily be built from basic primitives as we do in liquidsoap for streams. We don't have any magic solution for these, although we sometimes have some nice tools which could be adapted to various uses.
 
