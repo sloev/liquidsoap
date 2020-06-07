@@ -22,6 +22,8 @@
 
 open Lang_builtins
 
+let () = Lang.add_module "profiler"
+
 let () =
   add_builtin "profiler.enable" ~cat:Liq ~descr:"Record profiling statistics."
     [] Lang.unit_t (fun _ ->
@@ -50,5 +52,6 @@ let () =
       Lang.unit)
 
 let () =
+  Lang.add_module "profiler.stats";
   add_builtin "profiler.stats.string" ~cat:Liq ~descr:"Profiling statistics." []
     Lang.string_t (fun _ -> Lang.string (Profiler.stats ()))
