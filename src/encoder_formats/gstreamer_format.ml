@@ -31,8 +31,7 @@ type t = {
   log : int;
 }
 
-let audio_channels m = if m.audio = None then 0 else m.channels
-let video_channels m = if m.video = None || not m.has_video then 0 else 1
+let audio_channels { channels; audio } = if audio <> None then channels else 0
 
 let to_string m =
   let pipeline l name value =
