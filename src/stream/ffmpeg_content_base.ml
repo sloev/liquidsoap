@@ -25,6 +25,11 @@ type ('a, 'b) content = { mutable params : 'a; mutable data : (int * 'b) list }
 let make ~size:_ params = { params; data = [] }
 let clear d = d.data <- []
 let is_empty { data } = data = []
+let stream_idx = ref 0L
+
+let new_stream_idx () =
+  stream_idx := Int64.succ !stream_idx;
+  !stream_idx
 
 let sub c ofs len =
   {
