@@ -14,7 +14,7 @@ def t(a, b)
   add(normalize=false, [a.source, b.source])
 end
 
-s = cross(duration=2., width=1., t, s)
+s = cross(duration=3., width=1., t, s)
 
 output.dummy(fallible=true, s)
 
