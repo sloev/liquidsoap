@@ -25,6 +25,14 @@
 (** Raise errors for warnings. *)
 val strict : bool ref
 
+(* Low-level parser wrapper. *)
+val mk_expr :
+  ?fname:string ->
+  pwd:string ->
+  (Parser.token, Term.t) MenhirLib.Convert.traditional ->
+  Sedlexing.lexbuf ->
+  Term.t
+
 (** Load the external libraries. *)
 val load_libs :
   ?error_on_no_stdlib:bool ->
