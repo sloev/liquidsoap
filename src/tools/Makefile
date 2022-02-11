@@ -1,3 +1,4 @@
+SUBDIRS = metadata
 DISTFILES = $(wildcard *.ml) $(wildcard *.mli) $(wildcard *.c) $(wildcard *.in) Makefile
 
 top_srcdir=../..
