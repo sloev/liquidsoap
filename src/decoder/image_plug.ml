@@ -27,7 +27,7 @@ let mime_types =
   Dtools.Conf.list
     ~p:(Decoder.conf_mime_types#plug "image_metadata")
     "Mime-types used for decoding metadata using native parser."
-    ~d:["audio/mpeg"]
+    ~d:["image/png"; "image/jpeg"]
 
 let conf_id3v2 =
   Dtools.Conf.void
