@@ -10,6 +10,7 @@ bug-reports: "https://github.com/savonet/liquidsoap/issues"
 depends: [
   "dune" {>= "3.2"}
   "liquidsoap-lang" {build}
+  "liquidsoap-libs" {build}
   "odoc" {with-doc}
 ]
 conflicts: [
