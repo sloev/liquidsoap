@@ -35,8 +35,14 @@ let () =
              (String.concat ", " (List.map (fun pos -> Pos.to_string pos) pos)))
     | _ -> None)
 
-let error ?bt ?(pos = []) ?(message = "") kind =
-  let e = Runtime_error { kind; msg = message; pos } in
+let listeners = Atomic.make []
+let on_error fn = Atomic.set listeners (fn :: Atomic.get listeners)
+let make ?(message = "") ~pos kind = { kind; msg = message; pos }
+
+let raise ?bt ?(message = "") ~pos kind =
+  let err = { kind; msg = message; pos } in
+  List.iter (fun fn -> fn err) (Atomic.get listeners);
+  let e = Runtime_error err in
   match bt with
     | None -> raise e
     | Some bt -> Printexc.raise_with_backtrace e bt
