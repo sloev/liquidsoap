@@ -24,6 +24,7 @@ type descr = [ `Format of Content_base.format | `Kind of Content_base.kind ]
 
 val descr : descr -> Type.descr
 val internal_media : Type.constr
+val media : strict:bool -> unit -> Type.constr
 val content_type : Type.t -> Content_base.format
 
 (** Some common types *)
@@ -35,3 +36,5 @@ val audio_n : int -> Type.t
 val video : unit -> Type.t
 val midi : unit -> Type.t
 val midi_n : int -> Type.t
+val track_marks : Type.t
+val metadata : Type.t
