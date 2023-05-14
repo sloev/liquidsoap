@@ -11,7 +11,7 @@ output.icecast(
   port=port,
   mount="ssl_test",
   transport=transport,
-  %mp3,
+  %vorbis,
   s)
 
 i = input.harbor(
