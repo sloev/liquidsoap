@@ -28,3 +28,6 @@ val eval_toplevel : ?interactive:bool -> Term.t -> Value.t
 
 (** Apply a function to arguments. *)
 val apply : ?pos:Pos.t -> Value.t -> (string * Value.t) list -> Value.t
+
+(** Register a function to be executed after the next runtime evaluation completes. *)
+val on_after_eval : (unit -> unit) -> unit
