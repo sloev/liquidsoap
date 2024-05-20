@@ -20,12 +20,12 @@
 
  *****************************************************************************)
 
-include Liquidsoap_lang.Lang_core.MkAbstract (struct
+include Liquidsoap_lang.Lang_core.MkCustom (struct
   type content = Frame.field * Source.source
 
   let name = "track"
 
-  let descr (f, s) =
+  let to_string (f, s) =
     Printf.sprintf "track(source=%s,field=%s)" s#id
       (Frame.Fields.string_of_field f)
 
@@ -34,5 +34,4 @@ include Liquidsoap_lang.Lang_core.MkAbstract (struct
       "json"
 
   let compare (f1, s1) (f2, s2) = Stdlib.compare (f1, s1#id) (f2, s2#id)
-  let comparison_op = None
 end)
